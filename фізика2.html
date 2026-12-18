@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Фізика 7 клас: Нерівномірний рух. Середня швидкість</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/cyrillic-400-normal.css');
+  @import url('https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/cyrillic-600-normal.css');
+  @import url('https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/cyrillic-700-normal.css');
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #2d3748;
+    padding: 20px;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    overflow: hidden;
+  }
+  
+  header {
+    background: linear-gradient(135deg, #4c51bf 0%, #6b46c1 100%);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+  }
+  
+  header h1 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  
+  header .subtitle {
+    font-size: 1.1em;
+    opacity: 0.9;
+  }
+  
+  header .meta {
+    margin-top: 15px;
+    font-size: 0.95em;
+    opacity: 0.85;
+  }
+  
+  .lesson-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    padding: 25px;
+    background: #f7fafc;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  
+  .info-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    text-align: center;
+  }
+  
+  .info-card .label {
+    font-size: 0.85em;
+    color: #718096;
+    margin-bottom: 5px;
+  }
+  
+  .info-card .value {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #4c51bf;
+  }
+  
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    background: #edf2f7;
+    padding: 10px;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  
+  .nav-tab {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px 15px;
+    background: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: #4a5568;
+    transition: all 0.3s;
+  }
+  
+  .nav-tab:hover {
+    background: #e2e8f0;
+    transform: translateY(-2px);
+  }
+  
+  .nav-tab.active {
+    background: linear-gradient(135deg, #4c51bf, #6b46c1);
+    color: white;
+  }
+  
+  .section {
+    display: none;
+    padding: 30px;
+    animation: fadeIn 0.5s;
+  }
+  
+  .section.active {
+    display: block;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .section h2 {
+    font-size: 1.8em;
+    color: #4c51bf;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #e2e8f0;
+  }
+  
+  .section h3 {
+    font-size: 1.3em;
+    color: #2d3748;
+    margin: 20px 0 15px;
+  }
+  
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+  }
+  
+  .concept-card {
+    background: linear-gradient(135deg, #f6f8ff 0%, #eef0ff 100%);
+    padding: 20px;
+    border-radius: 15px;
+    border-left: 5px solid #4c51bf;
+  }
+  
+  .concept-card h4 {
+    color: #4c51bf;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+  }
+  
+  .concept-card p {
+    line-height: 1.6;
+    color: #4a5568;
+  }
+  
+  .formula-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 15px 0;
+    border-left: 5px solid #f39c12;
+  }
+  
+  .formula {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #c0392b;
+    text-align: center;
+    margin: 10px 0;
+    font-family: 'Times New Roman', serif;
+  }
+  
+  .formula-desc {
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 0.95em;
+  }
+  
+  .task-card {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+  }
+  
+  .task-card:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+  
+  .task-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  
+  .task-number {
+    background: linear-gradient(135deg, #4c51bf, #6b46c1);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.3em;
+    flex-shrink: 0;
+  }
+  
+  .task-title {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #2d3748;
+  }
+  
+  .task-level {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+    margin-left: 10px;
+  }
+  
+  .level-basic { background: #c6f6d5; color: #276749; }
+  .level-medium { background: #fefcbf; color: #975a16; }
+  .level-advanced { background: #fed7d7; color: #9b2c2c; }
+  
+  .task-text {
+    line-height: 1.7;
+    color: #4a5568;
+    margin-bottom: 15px;
+  }
+  
+  .given-data {
+    background: #f7fafc;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-family: 'Times New Roman', serif;
+  }
+  
+  .given-data div {
+    margin: 5px 0;
+  }
+  
+  .solution-btn {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: 600;
+    transition: all 0.3s;
+    margin-top: 10px;
+  }
+  
+  .solution-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+  }
+  
+  .solution {
+    display: none;
+    background: linear-gradient(135deg, #f0fff4 0%, #e6fffa 100%);
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 15px;
+    border-left: 5px solid #48bb78;
+    animation: slideDown 0.4s;
+  }
+  
+  .solution.show {
+    display: block;
+  }
+  
+  @keyframes slideDown {
+    from { opacity: 0; max-height: 0; }
+    to { opacity: 1; max-height: 2000px; }
+  }
+  
+  .solution h4 {
+    color: #276749;
+    margin-bottom: 10px;
+  }
+  
+  .solution-step {
+    margin: 10px 0;
+    padding: 10px;
+    background: white;
+    border-radius: 8px;
+  }
+  
+  .answer {
+    background: #48bb78;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-top: 10px;
+    display: inline-block;
+  }
+  
+  .graph-container {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  
+  .graph-container svg {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  .interactive-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1em;
+    margin: 10px 0;
+    transition: all 0.3s;
+  }
+  
+  .interactive-input:focus {
+    outline: none;
+    border-color: #4c51bf;
+    box-shadow: 0 0 0 3px rgba(76, 81, 191, 0.1);
+  }
+  
+  .check-btn {
+    background: linear-gradient(135deg, #4299e1, #3182ce);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: 600;
+    transition: all 0.3s;
+    margin-right: 10px;
+  }
+  
+  .check-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(66, 153, 225, 0.4);
+  }
+  
+  .feedback {
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-weight: 600;
+    display: none;
+  }
+  
+  .feedback.correct {
+    background: #c6f6d5;
+    color: #276749;
+    display: block;
+  }
+  
+  .feedback.incorrect {
+    background: #fed7d7;
+    color: #9b2c2c;
+    display: block;
+  }
+  
+  .calculator {
+    background: linear-gradient(135deg, #ebf4ff 0%, #e0e7ff 100%);
+    padding: 25px;
+    border-radius: 15px;
+    margin: 20px 0;
+  }
+  
+  .calculator h3 {
+    color: #4c51bf;
+    margin-bottom: 15px;
+  }
+  
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  
+  .calc-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #4a5568;
+  }
+  
+  .calc-result {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: 700;
+    color: #4c51bf;
+  }
+  
+  .reflection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+  }
+  
+  .reflection-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid #e2e8f0;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  .reflection-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+  
+  .reflection-card.selected {
+    border-color: #4c51bf;
+    background: #f7fafc;
+  }
+  
+  .reflection-card .emoji {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+  }
+  
+  .reflection-card h4 {
+    color: #4c51bf;
+    margin-bottom: 8px;
+  }
+  
+  .reflection-card p {
+    color: #718096;
+    font-size: 0.95em;
+  }
+  
+  .homework-list {
+    list-style: none;
+    margin: 20px 0;
+  }
+  
+  .homework-list li {
+    background: white;
+    padding: 15px 20px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border-left: 5px solid #4c51bf;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s;
+  }
+  
+  .homework-list li:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  
+  .homework-list .hw-num {
+    background: #4c51bf;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+    margin: 20px 0;
+  }
+  
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(135deg, #4c51bf, #6b46c1);
+  }
+  
+  .timeline-item {
+    position: relative;
+    margin: 20px 0;
+    padding: 15px 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  }
+  
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 20px;
+    width: 15px;
+    height: 15px;
+    background: #4c51bf;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 3px #4c51bf;
+  }
+  
+  .timeline-item .time {
+    color: #4c51bf;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  
+  .table-responsive {
+    overflow-x: auto;
+    margin: 15px 0;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  
+  th, td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+  }
+  
+  th {
+    background: #4c51bf;
+    color: white;
+    font-weight: 600;
+  }
+  
+  tr:nth-child(even) {
+    background: #f7fafc;
+  }
+  
+  .tip-box {
+    background: linear-gradient(135deg, #fef5e7, #fdebd0);
+    border-left: 5px solid #f39c12;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+  }
+  
+  .tip-box::before {
+    content: '💡 ';
+  }
+  
+  .warning-box {
+    background: linear-gradient(135deg, #fed7d7, #feb2b2);
+    border-left: 5px solid #e53e3e;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+  }
+  
+  .warning-box::before {
+    content: '⚠️ ';
+  }
+  
+  @media (max-width: 768px) {
+    header h1 { font-size: 1.5em; }
+    .section { padding: 20px 15px; }
+    .nav-tab { min-width: 100px; font-size: 0.8em; padding: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🚗 Нерівномірний рух. Середня швидкість</h1>
+    <div class="subtitle">Фізика 7 клас | Інтерактивний урок</div>
+    <div class="meta">📚 Підручник: Бар'яхтар, Божинова, Довгий, Кірюхін | ⏱️ 60 хвилин</div>
+  </header>
+  
+  <div class="lesson-info">
+    <div class="info-card">
+      <div class="label">Клас</div>
+      <div class="value">7</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Тривалість</div>
+      <div class="value">60 хв</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Тип уроку</div>
+      <div class="value">Засвоєння ЗУН</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Форма</div>
+      <div class="value">Інтерактивна</div>
+    </div>
+  </div>
+  
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('plan')">📋 План</button>
+    <button class="nav-tab" onclick="showSection('concepts')">📖 Поняття</button>
+    <button class="nav-tab" onclick="showSection('formulas')">🧮 Формули</button>
+    <button class="nav-tab" onclick="showSection('basic')">🟢 Базові задачі</button>
+    <button class="nav-tab" onclick="showSection('medium')">🟡 Середній рівень</button>
+    <button class="nav-tab" onclick="showSection('advanced')">🔴 Високий рівень</button>
+    <button class="nav-tab" onclick="showSection('graphs')">📊 Графіки</button>
+    <button class="nav-tab" onclick="showSection('experiment')">🔬 Експеримент</button>
+    <button class="nav-tab" onclick="showSection('reflection')">💭 Рефлексія</button>
+    <button class="nav-tab" onclick="showSection('homework')">📝 ДЗ</button>
+  </div>
+  
+  <!-- ПЛАН УРОКУ -->
+  <div class="section active" id="plan">
+    <h2>📋 План уроку (60 хвилин)</h2>
+    
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="time">⏱️ 0-3 хв</div>
+        <h3>Організаційний момент</h3>
+        <p>Привітання, перевірка готовності, мотивація</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">⏱️ 3-8 хв</div>
+        <h3>Актуалізація знань</h3>
+        <p>Фронтальне опитування: рівномірний рух, швидкість, одиниці вимірювання</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">⏱️ 8-11 хв</div>
+        <h3>Мотивація</h3>
+        <p>Проблемна ситуація: чому спідометр показує різні значення?</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">⏱️ 11-23 хв</div>
+        <h3>Вивчення нового матеріалу</h3>
+        <p>Нерівномірний рух, середня швидкість, формула, графіки</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">⏱️ 23-38 хв</div>
+        <h3>Закріплення</h3>
+        <p>Розв'язування задач базового та середнього рівнів</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">⏱️ 38-48 хв</div>
+        <h3>Графічний детектив</h3>
+        <p>Аналіз графіків руху, побудова графіків</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">⏱️ 48-53 хв</div>
+        <h3>Рефлексія</h3>
+        <p>Самооцінювання, підбиття підсумків</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">⏱️ 53-55 хв</div>
+        <h3>Домашнє завдання</h3>
+        <p>Інструктаж, пояснення</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">⏱️ 55-60 хв</div>
+        <h3>Резерв</h3>
+        <p>Індивідуальна робота, додаткові завдання</p>
+      </div>
+    </div>
+    
+    <div class="tip-box">
+      <strong>Мета уроку:</strong> учні зможуть визначати середню швидкість нерівномірного руху, аналізувати графіки руху, застосовувати формули на практиці.
+    </div>
+  </div>
+  
+  <!-- ПОНЯТТЯ -->
+  <div class="section" id="concepts">
+    <h2>📖 Базові поняття</h2>
+    
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>🚶 Рівномірний рух</h4>
+        <p>Рух, під час якого тіло за однакові проміжки часу долає однакові шляхи. Швидкість залишається <strong>сталою</strong>.</p>
+        <p style="margin-top:10px;"><em>Приклад:</em> рух ескалатора, стрілки годинника</p>
+      </div>
+      
+      <div class="concept-card">
+        <h4>🏃 Нерівномірний рух</h4>
+        <p>Рух, під час якого тіло за однакові проміжки часу долає <strong>різні шляхи</strong>. Швидкість змінюється.</p>
+        <p style="margin-top:10px;"><em>Приклад:</em> рух автомобіля в місті, біг спортсмена</p>
+      </div>
+      
+      <div class="concept-card">
+        <h4>📊 Середня швидкість</h4>
+        <p>Фізична величина, що дорівнює відношенню <strong>всього шляху</strong> до <strong>всього часу</strong> руху, включно зі зупинками.</p>
+        <p style="margin-top:10px;"><em>Важливо:</em> це не середнє арифметичне швидкостей!</p>
+      </div>
+      
+      <div class="concept-card">
+        <h4>🛑 Миттєва швидкість</h4>
+        <p>Швидкість тіла в <strong>даний момент часу</strong>. Показує спідометр автомобіля.</p>
+        <p style="margin-top:10px;"><em>Приклад:</em> 60 км/год на спідометрі</p>
+      </div>
+      
+      <div class="concept-card">
+        <h4>📈 Графік шляху</h4>
+        <p>Залежність пройденого шляху від часу. Для рівномірного руху — <strong>пряма лінія</strong>, для нерівномірного — <strong>крива</strong>.</p>
+      </div>
+      
+      <div class="concept-card">
+        <h4>⏸️ Зупинка на графіку</h4>
+        <p>Горизонтальна ділянка графіка шляху означає, що тіло <strong>перебуває у стані спокою</strong> (шлях не змінюється).</p>
+      </div>
+    </div>
+    
+    <div class="warning-box">
+      <strong>Поширена помилка!</strong> Середню швидкість НЕ можна знаходити як середнє арифметичне швидкостей на різних ділянках. Потрібно ділити ВЕСЬ шлях на ВЕСЬ час!
+    </div>
+  </div>
+  
+  <!-- ФОРМУЛИ -->
+  <div class="section" id="formulas">
+    <h2>🧮 Картка формул</h2>
+    
+    <div class="formula-box">
+      <div class="formula">v<sub>сер</sub> = l<sub>заг</sub> / t<sub>заг</sub></div>
+      <div class="formula-desc">Середня швидкість = весь шлях / весь час</div>
+    </div>
+    
+    <div class="formula-box">
+      <div class="formula">l = v · t</div>
+      <div class="formula-desc">Шлях = швидкість × час (для рівномірного руху)</div>
+    </div>
+    
+    <div class="formula-box">
+      <div class="formula">t = l / v</div>
+      <div class="formula-desc">Час = шлях / швидкість</div>
+    </div>
+    
+    <div class="formula-box">
+      <div class="formula">v<sub>сер</sub> = (l₁ + l₂) / (t₁ + t₂)</div>
+      <div class="formula-desc">Рух двома ділянками</div>
+    </div>
+    
+    <div class="formula-box">
+      <div class="formula">1 км/год = 1/3,6 м/с ≈ 0,278 м/с</div>
+      <div class="formula-desc">Переведення одиниць: км/год → м/с (ділимо на 3,6)</div>
+    </div>
+    
+    <div class="formula-box">
+      <div class="formula">1 м/с = 3,6 км/год</div>
+      <div class="formula-desc">Переведення одиниць: м/с → км/год (множимо на 3,6)</div>
+    </div>
+    
+    <h3>🧮 Інтерактивний калькулятор</h3>
+    <div class="calculator">
+      <h3>Обчислення середньої швидкості</h3>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label>Шлях 1 (м):</label>
+          <input type="number" class="interactive-input" id="l1" value="100" oninput="calcSpeed()">
+        </div>
+        <div class="calc-field">
+          <label>Час 1 (с):</label>
+          <input type="number" class="interactive-input" id="t1" value="20" oninput="calcSpeed()">
+        </div>
+        <div class="calc-field">
+          <label>Шлях 2 (м):</label>
+          <input type="number" class="interactive-input" id="l2" value="150" oninput="calcSpeed()">
+        </div>
+        <div class="calc-field">
+          <label>Час 2 (с):</label>
+          <input type="number" class="interactive-input" id="t2" value="30" oninput="calcSpeed()">
+        </div>
+      </div>
+      <div class="calc-result">
+        v<sub>сер</sub> = <span id="result">5</span> м/с = <span id="resultKmh">18</span> км/год
+      </div>
+    </div>
+  </div>
+  
+  <!-- БАЗОВІ ЗАДАЧІ -->
+  <div class="section" id="basic">
+    <h2>🟢 Початковий рівень</h2>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">1</div>
+        <div>
+          <div class="task-title">Прогулянка <span class="task-level level-basic">Базовий</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        Дівчинка пройшла 450 м за 5 хвилин. Визначте середню швидкість її руху.
+      </div>
+      <div class="given-data">
+        <div><strong>Дано:</strong></div>
+        <div>l = 450 м</div>
+        <div>t = 5 хв = 300 с</div>
+        <div>v<sub>сер</sub> — ?</div>
+      </div>
+      <button class="solution-btn" onclick="toggleSolution('sol1')">📖 Показати розв'язання</button>
+      <div class="solution" id="sol1">
+        <h4>Розв'язання:</h4>
+        <div class="solution-step">
+          Переводимо час у секунди: t = 5 хв × 60 = 300 с
+        </div>
+        <div class="solution-step">
+          Застосовуємо формулу: v<sub>сер</sub> = l / t = 450 / 300 = 1,5 м/с
+        </div>
+        <div class="answer">✅ Відповідь: 1,5 м/с</div>
+      </div>
+    </div>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">2</div>
+        <div>
+          <div class="task-title">Равлик <span class="task-level level-basic">Базовий</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        Равлик за першу хвилину проповз 18 см, а за другу — 30 см. Визначте середню швидкість равлика в см/с.
+      </div>
+      <button class="solution-btn" onclick="toggleSolution('sol2')">📖 Показати розв'язання</button>
+      <div class="solution" id="sol2">
+        <h4>Розв'язання:</h4>
+        <div class="solution-step">
+          Загальний шлях: l = 18 + 30 = 48 см
+        </div>
+        <div class="solution-step">
+          Загальний час: t = 1 + 1 = 2 хв = 120 с
+        </div>
+        <div class="solution-step">
+          v<sub>сер</sub> = 48 / 120 = 0,4 см/с
+        </div>
+        <div class="answer">✅ Відповідь: 0,4 см/с</div>
+      </div>
+    </div>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">3</div>
+        <div>
+          <div class="task-title">Велосипедист <span class="task-level level-basic">Базовий</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        Велосипедист за 15 хвилин подолав 3 км. Визначте середню швидкість його руху в м/с та км/год.
+      </div>
+      <button class="solution-btn" onclick="toggleSolution('sol3')">📖 Показати розв'язання</button>
+      <div class="solution" id="sol3">
+        <h4>Розв'язання:</h4>
+        <div class="solution-step">
+          Переводимо: l = 3 км = 3000 м, t = 15 хв = 900 с
+        </div>
+        <div class="solution-step">
+          v = 3000 / 900 ≈ 3,33 м/с
+        </div>
+        <div class="solution-step">
+          Переводимо в км/год: 3,33 × 3,6 = 12 км/год
+        </div>
+        <div class="answer">✅ Відповідь: ≈ 3,33 м/с = 12 км/год</div>
+      </div>
+    </div>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">4</div>
+        <div>
+          <div class="task-title">Іграшкова машинка <span class="task-level level-basic">Базовий</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        Іграшкова машинка за перші 2 с проїхала 40 см, а за наступні 2 с — 80 см. Визначте швидкість на кожній ділянці, середню швидкість та характер руху.
+      </div>
+      <button class="solution-btn" onclick="toggleSolution('sol4')">📖 Показати розв'язання</button>
+      <div class="solution" id="sol4">
+        <h4>Розв'язання:</h4>
+        <div class="solution-step">
+          v₁ = 40 / 2 = 20 см/с
+        </div>
+        <div class="solution-step">
+          v₂ = 80 / 2 = 40 см/с
+        </div>
+        <div class="solution-step">
+          v<sub>сер</sub> = (40 + 80) / (2 + 2) = 120 / 4 = 30 см/с
+        </div>
+        <div class="solution-step">
+          Оскільки v₁ ≠ v₂, рух <strong>нерівномірний</strong> (прискорюється)
+        </div>
+        <div class="answer">✅ Відповідь: v₁ = 20 см/с, v₂ = 40 см/с, v<sub>сер</sub> = 30 см/с, рух нерівномірний</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- СЕРЕДНІЙ РІВЕНЬ -->
+  <div class="section" id="medium">
+    <h2>🟡 Середній рівень. Рух із зупинками</h2>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">5</div>
+        <div>
+          <div class="task-title">Бджола та квітка <span class="task-level level-medium">Середній</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        Бджола за 10 с пролетіла 50 м, потім перебувала на квітці 5 с, після чого пролетіла ще 40 м за 10 с. Визначте середню швидкість за весь час спостереження.
+      </div>
+      <button class="solution-btn" onclick="toggleSolution('sol5')">📖 Показати розв'язання</button>
+      <div class="solution" id="sol5">
+        <h4>Розв'язання:</h4>
+        <div class="solution-step">
+          Загальний шлях: l = 50 + 40 = 90 м
+        </div>
+        <div class="solution-step">
+          Загальний час (включно зі зупинкою!): t = 10 + 5 + 10 = 25 с
+        </div>
+        <div class="solution-step">
+          v<sub>сер</sub> = 90 / 25 = 3,6 м/с
+        </div>
+        <div class="answer">✅ Відповідь: 3,6 м/с</div>
+      </div>
+    </div>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">6</div>
+        <div>
+          <div class="task-title">Дорога до школи <span class="task-level level-medium">Середній</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        Учениця пройшла 300 м за 5 хвилин. Потім 3 хвилини чекала на подругу. Разом вони пройшли ще 600 м за 7 хвилин. Визначте середню швидкість учениці за весь час подорожі.
+      </div>
+      <button class="solution-btn" onclick="toggleSolution('sol6')">📖 Показати розв'язання</button>
+      <div class="solution" id="sol6">
+        <h4>Розв'язання:</h4>
+        <div class="solution-step">
+          Загальний шлях: l = 300 + 600 = 900 м
+        </div>
+        <div class="solution-step">
+          Загальний час: t = 5 + 3 + 7 = 15 хв = 900 с
+        </div>
+        <div class="solution-step">
+          v<sub>сер</sub> = 900 / 900 = 1 м/с
+        </div>
+        <div class="answer">✅ Відповідь: 1 м/с</div>
+      </div>
+    </div>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">7</div>
+        <div>
+          <div class="task-title">Подорож автобусом <span class="task-level level-medium">Середній</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        Автобус проїхав 30 км за 30 хвилин, зробив зупинку на 15 хвилин, а потім проїхав ще 45 км за 45 хвилин. Визначте середню швидкість автобуса за весь час подорожі.
+      </div>
+      <button class="solution-btn" onclick="toggleSolution('sol7')">📖 Показати розв'язання</button>
+      <div class="solution" id="sol7">
+        <h4>Розв'язання:</h4>
+        <div class="solution-step">
+          Загальний шлях: l = 30 + 45 = 75 км
+        </div>
+        <div class="solution-step">
+          Загальний час: t = 30 + 15 + 45 = 90 хв = 1,5 год
+        </div>
+        <div class="solution-step">
+          v<sub>сер</sub> = 75 / 1,5 = 50 км/год
+        </div>
+        <div class="answer">✅ Відповідь: 50 км/год</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ВИСОКИЙ РІВЕНЬ -->
+  <div class="section" id="advanced">
+    <h2>🔴 Достатній та високий рівень</h2>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">8</div>
+        <div>
+          <div class="task-title">Автомобіль <span class="task-level level-advanced">Високий</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        Автомобіль першу годину рухався зі швидкістю 60 км/год, а наступні дві години — зі швидкістю 90 км/год. Визначте середню швидкість автомобіля.
+      </div>
+      <div class="given-data">
+        <div><strong>Дано:</strong></div>
+        <div>v₁ = 60 км/год, t₁ = 1 год</div>
+        <div>v₂ = 90 км/год, t₂ = 2 год</div>
+        <div>v<sub>сер</sub> — ?</div>
+      </div>
+      <button class="solution-btn" onclick="toggleSolution('sol8')">📖 Показати розв'язання</button>
+      <div class="solution" id="sol8">
+        <h4>Розв'язання:</h4>
+        <div class="solution-step">
+          l₁ = v₁ · t₁ = 60 · 1 = 60 км
+        </div>
+        <div class="solution-step">
+          l₂ = v₂ · t₂ = 90 · 2 = 180 км
+        </div>
+        <div class="solution-step">
+          l<sub>заг</sub> = 60 + 180 = 240 км
+        </div>
+        <div class="solution-step">
+          t<sub>заг</sub> = 1 + 2 = 3 год
+        </div>
+        <div class="solution-step">
+          v<sub>сер</sub> = 240 / 3 = 80 км/год
+        </div>
+        <div class="answer">✅ Відповідь: 80 км/год</div>
+      </div>
+    </div>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">9</div>
+        <div>
+          <div class="task-title">Турист <span class="task-level level-advanced">Високий</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        Турист перші 6 км пройшов зі швидкістю 3 км/год, а наступні 6 км — зі швидкістю 6 км/год. Визначте середню швидкість туриста.
+      </div>
+      <button class="solution-btn" onclick="toggleSolution('sol9')">📖 Показати розв'язання</button>
+      <div class="solution" id="sol9">
+        <h4>Розв'язання:</h4>
+        <div class="solution-step">
+          t₁ = l₁ / v₁ = 6 / 3 = 2 год
+        </div>
+        <div class="solution-step">
+          t₂ = l₂ / v₂ = 6 / 6 = 1 год
+        </div>
+        <div class="solution-step">
+          l<sub>заг</sub> = 6 + 6 = 12 км
+        </div>
+        <div class="solution-step">
+          t<sub>заг</sub> = 2 + 1 = 3 год
+        </div>
+        <div class="solution-step">
+          v<sub>сер</sub> = 12 / 3 = 4 км/год
+        </div>
+        <div class="answer">✅ Відповідь: 4 км/год</div>
+      </div>
+    </div>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">10</div>
+        <div>
+          <div class="task-title">Знайди невідому швидкість <span class="task-level level-advanced">Високий</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        Велосипедист проїхав 24 км за 2 години. Першу годину він рухався зі швидкістю 10 км/год. З якою сталою швидкістю він рухався протягом другої години? Якою була його середня швидкість?
+      </div>
+      <button class="solution-btn" onclick="toggleSolution('sol10')">📖 Показати розв'язання</button>
+      <div class="solution" id="sol10">
+        <h4>Розв'язання:</h4>
+        <div class="solution-step">
+          l₁ = v₁ · t₁ = 10 · 1 = 10 км
+        </div>
+        <div class="solution-step">
+          l₂ = 24 - 10 = 14 км
+        </div>
+        <div class="solution-step">
+          v₂ = l₂ / t₂ = 14 / 1 = 14 км/год
+        </div>
+        <div class="solution-step">
+          v<sub>сер</sub> = 24 / 2 = 12 км/год
+        </div>
+        <div class="answer">✅ Відповідь: v₂ = 14 км/год, v<sub>сер</sub> = 12 км/год</div>
+      </div>
+    </div>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">11</div>
+        <div>
+          <div class="task-title">Задача-пастка 🎯 <span class="task-level level-advanced">Високий</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        Автомобіль першу половину шляху рухався зі швидкістю 40 км/год, а другу — зі швидкістю 60 км/год. Учень стверджує, що середня швидкість становить 50 км/год. Чи має він рацію?
+      </div>
+      <button class="solution-btn" onclick="toggleSolution('sol11')">📖 Показати розв'язання</button>
+      <div class="solution" id="sol11">
+        <h4>Розв'язання:</h4>
+        <div class="solution-step">
+          Нехай весь шлях l, тоді кожна половина — l/2
+        </div>
+        <div class="solution-step">
+          t₁ = (l/2) / 40 = l/80
+        </div>
+        <div class="solution-step">
+          t₂ = (l/2) / 60 = l/120
+        </div>
+        <div class="solution-step">
+          t<sub>заг</sub> = l/80 + l/120 = (3l + 2l)/240 = 5l/240 = l/48
+        </div>
+        <div class="solution-step">
+          v<sub>сер</sub> = l / (l/48) = 48 км/год
+        </div>
+        <div class="warning-box" style="margin-top:10px;">
+          <strong>Висновок:</strong> Учень НЕ має рації! Середня швидкість не дорівнює середньому арифметичному (40+60)/2 = 50. Правильна відповідь — 48 км/год.
+        </div>
+        <div class="answer">✅ Відповідь: 48 км/год (учень помиляється)</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ГРАФІКИ -->
+  <div class="section" id="graphs">
+    <h2>📊 Графічний детектив</h2>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">12</div>
+        <div>
+          <div class="task-title">Аналіз графіка шляху <span class="task-level level-medium">Середній</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        За графіком визначте характеристики руху тіла:
+      </div>
+      
+      <div class="graph-container">
+        <svg width="600" height="350" viewBox="0 0 600 350">
+          <!-- Сітка -->
+          <line x1="50" y1="300" x2="550" y2="300" stroke="#333" stroke-width="2"/>
+          <line x1="50" y1="50" x2="50" y2="300" stroke="#333" stroke-width="2"/>
+          
+          <!-- Ділення осей -->
+          <line x1="50" y1="250" x2="550" y2="250" stroke="#ddd" stroke-dasharray="3,3"/>
+          <line x1="50" y1="200" x2="550" y2="200" stroke="#ddd" stroke-dasharray="3,3"/>
+          <line x1="50" y1="150" x2="550" y2="150" stroke="#ddd" stroke-dasharray="3,3"/>
+          <line x1="50" y1="100" x2="550" y2="100" stroke="#ddd" stroke-dasharray="3,3"/>
+          
+          <line x1="150" y1="50" x2="150" y2="300" stroke="#ddd" stroke-dasharray="3,3"/>
+          <line x1="250" y1="50" x2="250" y2="300" stroke="#ddd" stroke-dasharray="3,3"/>
+          <line x1="350" y1="50" x2="350" y2="300" stroke="#ddd" stroke-dasharray="3,3"/>
+          <line x1="450" y1="50" x2="450" y2="300" stroke="#ddd" stroke-dasharray="3,3"/>
+          
+          <!-- Графік: 3 ділянки -->
+          <polyline points="50,300 250,100 350,100 550,50" fill="none" stroke="#4c51bf" stroke-width="3"/>
+          
+          <!-- Точки -->
+          <circle cx="50" cy="300" r="5" fill="#4c51bf"/>
+          <circle cx="250" cy="100" r="5" fill="#4c51bf"/>
+          <circle cx="350" cy="100" r="5" fill="#e53e3e"/>
+          <circle cx="550" cy="50" r="5" fill="#4c51bf"/>
+          
+          <!-- Позначення ділянок -->
+          <text x="130" y="200" fill="#4c51bf" font-size="14" font-weight="bold">I</text>
+          <text x="290" y="120" fill="#e53e3e" font-size="14" font-weight="bold">II</text>
+          <text x="430" y="80" fill="#4c51bf" font-size="14" font-weight="bold">III</text>
+          
+          <!-- Підписи осей -->
+          <text x="300" y="340" text-anchor="middle" font-size="14">t, с</text>
+          <text x="20" y="175" text-anchor="middle" font-size="14" transform="rotate(-90, 20, 175)">l, м</text>
+          
+          <!-- Числа на осях -->
+          <text x="50" y="320" text-anchor="middle" font-size="12">0</text>
+          <text x="150" y="320" text-anchor="middle" font-size="12">5</text>
+          <text x="250" y="320" text-anchor="middle" font-size="12">10</text>
+          <text x="350" y="320" text-anchor="middle" font-size="12">15</text>
+          <text x="450" y="320" text-anchor="middle" font-size="12">20</text>
+          <text x="550" y="320" text-anchor="middle" font-size="12">25</text>
+          
+          <text x="30" y="300" text-anchor="end" font-size="12">0</text>
+          <text x="30" y="250" text-anchor="end" font-size="12">25</text>
+          <text x="30" y="200" text-anchor="end" font-size="12">50</text>
+          <text x="30" y="150" text-anchor="end" font-size="12">75</text>
+          <text x="30" y="100" text-anchor="end" font-size="12">100</text>
+          <text x="30" y="50" text-anchor="end" font-size="12">125</text>
+        </svg>
+      </div>
+      
+      <div style="margin: 15px 0;">
+        <p><strong>1.</strong> Скільки часу тривало спостереження?</p>
+        <input type="number" class="interactive-input" id="q1" placeholder="Ваша відповідь у секундах">
+        <button class="check-btn" onclick="checkAnswer('q1', 25, 'f1')">Перевірити</button>
+        <div class="feedback" id="f1"></div>
+      </div>
+      
+      <div style="margin: 15px 0;">
+        <p><strong>2.</strong> Який загальний шлях подолало тіло?</p>
+        <input type="number" class="interactive-input" id="q2" placeholder="Ваша відповідь у метрах">
+        <button class="check-btn" onclick="checkAnswer('q2', 125, 'f2')">Перевірити</button>
+        <div class="feedback" id="f2"></div>
+      </div>
+      
+      <div style="margin: 15px 0;">
+        <p><strong>3.</strong> Коли тіло перебувало у стані спокою?</p>
+        <input type="text" class="interactive-input" id="q3" placeholder="Наприклад: від 10 до 15 с">
+        <button class="check-btn" onclick="checkTextAnswer('q3', ['від 10 до 15', '10-15', '10 до 15'], 'f3')">Перевірити</button>
+        <div class="feedback" id="f3"></div>
+      </div>
+      
+      <div style="margin: 15px 0;">
+        <p><strong>4.</strong> Скільки тривала зупинка?</p>
+        <input type="number" class="interactive-input" id="q4" placeholder="У секундах">
+        <button class="check-btn" onclick="checkAnswer('q4', 5, 'f4')">Перевірити</button>
+        <div class="feedback" id="f4"></div>
+      </div>
+      
+      <div style="margin: 15px 0;">
+        <p><strong>5.</strong> Яка швидкість тіла на першій ділянці?</p>
+        <input type="number" class="interactive-input" id="q5" placeholder="У м/с" step="0.1">
+        <button class="check-btn" onclick="checkAnswer('q5', 10, 'f5')">Перевірити</button>
+        <div class="feedback" id="f5"></div>
+      </div>
+      
+      <div style="margin: 15px 0;">
+        <p><strong>6.</strong> Яка швидкість на останній ділянці?</p>
+        <input type="number" class="interactive-input" id="q6" placeholder="У м/с" step="0.1">
+        <button class="check-btn" onclick="checkAnswer('q6', 2.5, 'f6')">Перевірити</button>
+        <div class="feedback" id="f6"></div>
+      </div>
+      
+      <div style="margin: 15px 0;">
+        <p><strong>7.</strong> На якій ділянці тіло рухалося швидше?</p>
+        <input type="text" class="interactive-input" id="q7" placeholder="I, II чи III?">
+        <button class="check-btn" onclick="checkTextAnswer('q7', ['i', 'першій', '1'], 'f7')">Перевірити</button>
+        <div class="feedback" id="f7"></div>
+      </div>
+      
+      <div style="margin: 15px 0;">
+        <p><strong>8.</strong> Яка середня швидкість за весь час?</p>
+        <input type="number" class="interactive-input" id="q8" placeholder="У м/с" step="0.1">
+        <button class="check-btn" onclick="checkAnswer('q8', 5, 'f8')">Перевірити</button>
+        <div class="feedback" id="f8"></div>
+      </div>
+    </div>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">13</div>
+        <div>
+          <div class="task-title">Хто рухається швидше? <span class="task-level level-advanced">Високий</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        На графіку зображено рух двох велосипедистів. Визначте швидкість кожного, хто рухається швидше та у скільки разів.
+      </div>
+      
+      <div class="graph-container">
+        <svg width="600" height="350" viewBox="0 0 600 350">
+          <line x1="50" y1="300" x2="550" y2="300" stroke="#333" stroke-width="2"/>
+          <line x1="50" y1="50" x2="50" y2="300" stroke="#333" stroke-width="2"/>
+          
+          <line x1="50" y1="250" x2="550" y2="250" stroke="#ddd" stroke-dasharray="3,3"/>
+          <line x1="50" y1="200" x2="550" y2="200" stroke="#ddd" stroke-dasharray="3,3"/>
+          <line x1="50" y1="150" x2="550" y2="150" stroke="#ddd" stroke-dasharray="3,3"/>
+          <line x1="50" y1="100" x2="550" y2="100" stroke="#ddd" stroke-dasharray="3,3"/>
+          
+          <line x1="150" y1="50" x2="150" y2="300" stroke="#ddd" stroke-dasharray="3,3"/>
+          <line x1="250" y1="50" x2="250" y2="300" stroke="#ddd" stroke-dasharray="3,3"/>
+          <line x1="350" y1="50" x2="350" y2="300" stroke="#ddd" stroke-dasharray="3,3"/>
+          <line x1="450" y1="50" x2="450" y2="300" stroke="#ddd" stroke-dasharray="3,3"/>
+          
+          <!-- Велосипедист А (повільніший) -->
+          <line x1="50" y1="300" x2="550" y2="100" stroke="#e53e3e" stroke-width="3"/>
+          
+          <!-- Велосипедист Б (швидший) -->
+          <line x1="50" y1="300" x2="350" y2="50" stroke="#3182ce" stroke-width="3"/>
+          
+          <circle cx="50" cy="300" r="5" fill="#333"/>
+          <circle cx="550" cy="100" r="5" fill="#e53e3e"/>
+          <circle cx="350" cy="50" r="5" fill="#3182ce"/>
+          
+          <text x="480" y="90" fill="#e53e3e" font-size="14" font-weight="bold">А</text>
+          <text x="370" y="40" fill="#3182ce" font-size="14" font-weight="bold">Б</text>
+          
+          <text x="300" y="340" text-anchor="middle" font-size="14">t, с</text>
+          <text x="20" y="175" text-anchor="middle" font-size="14" transform="rotate(-90, 20, 175)">l, м</text>
+          
+          <text x="50" y="320" text-anchor="middle" font-size="12">0</text>
+          <text x="150" y="320" text-anchor="middle" font-size="12">5</text>
+          <text x="250" y="320" text-anchor="middle" font-size="12">10</text>
+          <text x="350" y="320" text-anchor="middle" font-size="12">15</text>
+          <text x="450" y="320" text-anchor="middle" font-size="12">20</text>
+          <text x="550" y="320" text-anchor="middle" font-size="12">25</text>
+          
+          <text x="30" y="300" text-anchor="end" font-size="12">0</text>
+          <text x="30" y="250" text-anchor="end" font-size="12">25</text>
+          <text x="30" y="200" text-anchor="end" font-size="12">50</text>
+          <text x="30" y="150" text-anchor="end" font-size="12">75</text>
+          <text x="30" y="100" text-anchor="end" font-size="12">100</text>
+          <text x="30" y="50" text-anchor="end" font-size="12">125</text>
+        </svg>
+      </div>
+      
+      <button class="solution-btn" onclick="toggleSolution('sol13')">📖 Показати розв'язання</button>
+      <div class="solution" id="sol13">
+        <h4>Розв'язання:</h4>
+        <div class="solution-step">
+          <strong>Велосипедист А:</strong> за 25 с проїхав 100 м<br>
+          v<sub>A</sub> = 100 / 25 = 4 м/с
+        </div>
+        <div class="solution-step">
+          <strong>Велосипедист Б:</strong> за 15 с проїхав 100 м<br>
+          v<sub>Б</sub> = 100 / 15 ≈ 6,67 м/с
+        </div>
+        <div class="solution-step">
+          v<sub>Б</sub> / v<sub>A</sub> = 6,67 / 4 ≈ 1,67 раза
+        </div>
+        <div class="answer">✅ Відповідь: v<sub>A</sub> = 4 м/с, v<sub>Б</sub> ≈ 6,67 м/с, Б швидший у 1,67 раза</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ЕКСПЕРИМЕНТ -->
+  <div class="section" id="experiment">
+    <h2>🔬 Експериментальні задачі</h2>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">17</div>
+        <div>
+          <div class="task-title">Кулька на похилій площині <span class="task-level level-medium">Середній</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        Під час досліду отримали такі навчальні дані руху кульки. Визначте середню швидкість кульки на кожній ділянці та на всьому шляху. Поясніть, чому рух кульки є нерівномірним.
+      </div>
+      
+      <div class="table-responsive">
+        <table>
+          <tr>
+            <th>Шлях, см</th>
+            <th>0</th>
+            <th>25</th>
+            <th>50</th>
+            <th>75</th>
+            <th>100</th>
+          </tr>
+          <tr>
+            <th>Час, с</th>
+            <td>0</td>
+            <td>1</td>
+            <td>1,6</td>
+            <td>2</td>
+            <td>2,3</td>
+          </tr>
+        </table>
+      </div>
+      
+      <button class="solution-btn" onclick="toggleSolution('sol17')">📖 Показати розв'язання</button>
+      <div class="solution" id="sol17">
+        <h4>Розв'язання:</h4>
+        <div class="solution-step">
+          <strong>Ділянка 1 (0-25 см):</strong> v₁ = 25/1 = 25 см/с
+        </div>
+        <div class="solution-step">
+          <strong>Ділянка 2 (25-50 см):</strong> v₂ = 25/0,6 ≈ 41,7 см/с
+        </div>
+        <div class="solution-step">
+          <strong>Ділянка 3 (50-75 см):</strong> v₃ = 25/0,4 = 62,5 см/с
+        </div>
+        <div class="solution-step">
+          <strong>Ділянка 4 (75-100 см):</strong> v₄ = 25/0,3 ≈ 83,3 см/с
+        </div>
+        <div class="solution-step">
+          <strong>Весь шлях:</strong> v<sub>сер</sub> = 100/2,3 ≈ 43,5 см/с
+        </div>
+        <div class="tip-box">
+          Рух нерівномірний, оскільки швидкість зростає: 25 → 41,7 → 62,5 → 83,3 см/с. Кулька прискорюється під дією сили тяжіння.
+        </div>
+      </div>
+    </div>
+    
+    <div class="task-card">
+      <div class="task-header">
+        <div class="task-number">18</div>
+        <div>
+          <div class="task-title">Власний експеримент 🏃 <span class="task-level level-basic">Практичний</span></div>
+        </div>
+      </div>
+      <div class="task-text">
+        Відміряй відстань 10 м. Пройди її звичайним кроком, а потім швидким кроком. Виміряй час в обох випадках.
+      </div>
+      
+      <div class="table-responsive">
+        <table>
+          <tr>
+            <th>Вид руху</th>
+            <th>Шлях, м</th>
+            <th>Час, с</th>
+            <th>Швидкість, м/с</th>
+          </tr>
+          <tr>
+            <td>Звичайний крок</td>
+            <td>10</td>
+            <td><input type="number" class="interactive-input" id="tNormal" style="width:80px" placeholder="?" oninput="calcExperiment()"></td>
+            <td id="vNormal">—</td>
+          </tr>
+          <tr>
+            <td>Швидкий крок</td>
+            <td>10</td>
+            <td><input type="number" class="interactive-input" id="tFast" style="width:80px" placeholder="?" oninput="calcExperiment()"></td>
+            <td id="vFast">—</td>
+          </tr>
+        </table>
+      </div>
+      
+      <div style="margin-top: 15px;">
+        <p><strong>Середня швидкість на сумарному шляху 20 м:</strong></p>
+        <div class="calc-result" id="avgSpeed">— м/с</div>
+      </div>
+      
+      <div style="margin-top: 15px;">
+        <p><strong>У скільки разів швидкий крок швидший за звичайний?</strong></p>
+        <div class="calc-result" id="ratio">—</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- РЕФЛЕКСІЯ -->
+  <div class="section" id="reflection">
+    <h2>💭 Рефлексія</h2>
+    
+    <h3>🎯 Самооцінювання</h3>
+    <p style="margin-bottom: 15px; color: #4a5568;">Оберіть картку, яка найкраще описує ваше розуміння теми:</p>
+    
+    <div class="reflection-grid">
+      <div class="reflection-card" onclick="selectReflection(this, 'green')">
+        <div class="emoji">🌟</div>
+        <h4>Все зрозуміло!</h4>
+        <p>Можу пояснити тему іншим, розв'язую задачі впевнено</p>
+      </div>
+      <div class="reflection-card" onclick="selectReflection(this, 'yellow')">
+        <div class="emoji">🤔</div>
+        <h4>Є питання</h4>
+        <p>Загалом зрозумів, але деякі моменти потребують уточнення</p>
+      </div>
+      <div class="reflection-card" onclick="selectReflection(this, 'red')">
+        <div class="emoji">😕</div>
+        <h4>Потрібна допомога</h4>
+        <p>Тему не зрозумів, потрібне додаткове пояснення</p>
+      </div>
+    </div>
+    
+    <h3 style="margin-top: 30px;">📝 Незакінчені речення</h3>
+    
+    <div class="task-card">
+      <p><strong>1.</strong> Сьогодні я дізнався/лася...</p>
+      <textarea class="interactive-input" rows="2" placeholder="Ваша відповідь..."></textarea>
+      
+      <p><strong>2.</strong> Найцікавішим для мене було...</p>
+      <textarea class="interactive-input" rows="2" placeholder="Ваша відповідь..."></textarea>
+      
+      <p><strong>3.</strong> Найскладнішим було...</p>
+      <textarea class="interactive-input" rows="2" placeholder="Ваша відповідь..."></textarea>
+      
+      <p><strong>4.</strong> Я навчився/лася...</p>
+      <textarea class="interactive-input" rows="2" placeholder="Ваша відповідь..."></textarea>
+    </div>
+    
+    <h3 style="margin-top: 30px;">🎯 Швидкий тест</h3>
+    
+    <div class="task-card">
+      <p><strong>1.</strong> Формула середньої швидкості:</p>
+      <div style="display: grid; gap: 10px; margin: 10px 0;">
+        <label style="padding: 10px; background: #f7fafc; border-radius: 8px; cursor: pointer;">
+          <input type="radio" name="test1" value="a"> v = l · t
+        </label>
+        <label style="padding: 10px; background: #f7fafc; border-radius: 8px; cursor: pointer;">
+          <input type="radio" name="test1" value="b"> v<sub>сер</sub> = l<sub>заг</sub> / t<sub>заг</sub>
+        </label>
+        <label style="padding: 10px; background: #f7fafc; border-radius: 8px; cursor: pointer;">
+          <input type="radio" name="test1" value="c"> v = (v₁ + v₂) / 2
+        </label>
+      </div>
+      <button class="check-btn" onclick="checkRadio('test1', 'b', 'tf1')">Перевірити</button>
+      <div class="feedback" id="tf1"></div>
+    </div>
+    
+    <div class="task-card">
+      <p><strong>2.</strong> На графіку шляху горизонтальна ділянка означає:</p>
+      <div style="display: grid; gap: 10px; margin: 10px 0;">
+        <label style="padding: 10px; background: #f7fafc; border-radius: 8px; cursor: pointer;">
+          <input type="radio" name="test2" value="a"> Рівномірний рух
+        </label>
+        <label style="padding: 10px; background: #f7fafc; border-radius: 8px; cursor: pointer;">
+          <input type="radio" name="test2" value="b"> Прискорення
+        </label>
+        <label style="padding: 10px; background: #f7fafc; border-radius: 8px; cursor: pointer;">
+          <input type="radio" name="test2" value="c"> Зупинку (стан спокою)
+        </label>
+      </div>
+      <button class="check-btn" onclick="checkRadio('test2', 'c', 'tf2')">Перевірити</button>
+      <div class="feedback" id="tf2"></div>
+    </div>
+    
+    <div class="task-card">
+      <p><strong>3.</strong> 36 км/год = ? м/с</p>
+      <input type="number" class="interactive-input" id="test3" placeholder="Ваша відповідь">
+      <button class="check-btn" onclick="checkAnswer('test3', 10, 'tf3')">Перевірити</button>
+      <div class="feedback" id="tf3"></div>
+    </div>
+  </div>
+  
+  <!-- ДОМАШНЄ ЗАВДАННЯ -->
+  <div class="section" id="homework">
+    <h2>📝 Домашнє завдання</h2>
+    
+    <div class="tip-box">
+      <strong>Обов'язковий рівень:</strong> задачі № 7, 9 — для всіх учнів
+    </div>
+    
+    <ul class="homework-list">
+      <li>
+        <div class="hw-num">1</div>
+        <div>
+          <strong>Задача № 7</strong> — Подорож автобусом (середній рівень)
+          <div style="color: #718096; font-size: 0.9em; margin-top: 5px;">Розв'язати в зошиті з повним оформленням</div>
+        </div>
+      </li>
+      <li>
+        <div class="hw-num">2</div>
+        <div>
+          <strong>Задача № 9</strong> — Турист (достатній рівень)
+          <div style="color: #718096; font-size: 0.9em; margin-top: 5px;">Звернути увагу на знаходження часу через формулу t = l/v</div>
+        </div>
+      </li>
+      <li>
+        <div class="hw-num">3</div>
+        <div>
+          <strong>Задача № 10</strong> — Знайди невідому швидкість (високий рівень)
+          <div style="color: #718096; font-size: 0.9em; margin-top: 5px;">Для учнів, які прагнуть високого балу</div>
+        </div>
+      </li>
+      <li>
+        <div class="hw-num">4</div>
+        <div>
+          <strong>Задача № 16</strong> — Від тексту до графіка
+          <div style="color: #718096; font-size: 0.9em; margin-top: 5px;">Заповнити таблицю та побудувати графіки в зошиті</div>
+        </div>
+      </li>
+    </ul>
+    
+    <div class="warning-box">
+      <strong>Творче завдання (за бажанням):</strong> придумати власну задачу на нерівномірний рух з життєвою ситуацією та розв'язати її.
+    </div>
+    
+    <h3 style="margin-top: 30px;">📚 Підготуватися до наступного уроку</h3>
+    <p style="color: #4a5568; line-height: 1.7;">
+      Прочитати § підручника, повторити формули середньої швидкості, підготувати питання, які виникли під час виконання домашнього завдання.
+    </p>
+  </div>
+</div>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  
+  function toggleSolution(id) {
+    const sol = document.getElementById(id);
+    sol.classList.toggle('show');
+  }
+  
+  function calcSpeed() {
+    const l1 = parseFloat(document.getElementById('l1').value) || 0;
+    const t1 = parseFloat(document.getElementById('t1').value) || 1;
+    const l2 = parseFloat(document.getElementById('l2').value) || 0;
+    const t2 = parseFloat(document.getElementById('t2').value) || 1;
+    const v = (l1 + l2) / (t1 + t2);
+    document.getElementById('result').textContent = v.toFixed(2);
+    document.getElementById('resultKmh').textContent = (v * 3.6).toFixed(2);
+  }
+  
+  function checkAnswer(inputId, correct, feedbackId) {
+    const val = parseFloat(document.getElementById(inputId).value);
+    const fb = document.getElementById(feedbackId);
+    if (Math.abs(val - correct) < 0.1) {
+      fb.textContent = '✅ Правильно! Молодець!';
+      fb.className = 'feedback correct';
+    } else {
+      fb.textContent = `❌ Неправильно. Правильна відповідь: ${correct}`;
+      fb.className = 'feedback incorrect';
+    }
+  }
+  
+  function checkTextAnswer(inputId, correctArr, feedbackId) {
+    const val = document.getElementById(inputId).value.toLowerCase().trim();
+    const fb = document.getElementById(feedbackId);
+    const isCorrect = correctArr.some(c => val.includes(c));
+    if (isCorrect) {
+      fb.textContent = '✅ Правильно!';
+      fb.className = 'feedback correct';
+    } else {
+      fb.textContent = '❌ Спробуй ще раз';
+      fb.className = 'feedback incorrect';
+    }
+  }
+  
+  function checkRadio(name, correct, feedbackId) {
+    const selected = document.querySelector(`input[name="${name}"]:checked`);
+    const fb = document.getElementById(feedbackId);
+    if (!selected) {
+      fb.textContent = '⚠️ Оберіть відповідь';
+      fb.className = 'feedback incorrect';
+      return;
+    }
+    if (selected.value === correct) {
+      fb.textContent = '✅ Правильно!';
+      fb.className = 'feedback correct';
+    } else {
+      fb.textContent = '❌ Неправильно';
+      fb.className = 'feedback incorrect';
+    }
+  }
+  
+  function calcExperiment() {
+    const tN = parseFloat(document.getElementById('tNormal').value);
+    const tF = parseFloat(document.getElementById('tFast').value);
+    
+    if (tN && tN > 0) {
+      document.getElementById('vNormal').textContent = (10/tN).toFixed(2);
+    } else {
+      document.getElementById('vNormal').textContent = '—';
+    }
+    
+    if (tF && tF > 0) {
+      document.getElementById('vFast').textContent = (10/tF).toFixed(2);
+    } else {
+      document.getElementById('vFast').textContent = '—';
+    }
+    
+    if (tN && tF && tN > 0 && tF > 0) {
+      const vN = 10/tN;
+      const vF = 10/tF;
+      const avg = 20 / (tN + tF);
+      const ratio = vF / vN;
+      document.getElementById('avgSpeed').textContent = avg.toFixed(2) + ' м/с';
+      document.getElementById('ratio').textContent = ratio.toFixed(2) + ' раза';
+    } else {
+      document.getElementById('avgSpeed').textContent = '— м/с';
+      document.getElementById('ratio').textContent = '—';
+    }
+  }
+  
+  function selectReflection(card, color) {
+    document.querySelectorAll('.reflection-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+  }
+  
+  // Ініціалізація калькулятора
+  calcSpeed();
+</script>
+</body>
+</html>
